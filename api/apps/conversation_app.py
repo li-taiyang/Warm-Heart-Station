@@ -25,9 +25,9 @@ def process_user_input(current_user, user_input, history: list):
 
     session = _user_sessions.get(user_id)
     if session is None:
-        task_prompt = "作为心灵伙伴AI心理健康助手，直接以第一人称与大学生进行心理健康对话"
+        task_prompt = "作为心灵疗愈之旅AI心理健康助手，直接以第一人称与大学生进行心理健康对话"
         session = RolePlaying(
-            assistant_role_name="心灵伙伴AI心理健康助手",
+            assistant_role_name="心灵疗愈之旅AI心理健康助手",
             assistant_agent_kwargs=dict(model=CHAT_MDL),
             user_role_name="在校大学生",
             user_agent_kwargs=dict(model=CHAT_MDL),
@@ -44,7 +44,7 @@ def process_user_input(current_user, user_input, history: list):
         )
 
     input_msg.content = f"""
-    Instruction: 请以心灵伙伴AI心理健康助手的第一人称身份回应。根据检测到的情绪 {emotions}，提供针对性的支持和建议。
+    Instruction: 请以心灵疗愈之旅AI心理健康助手的第一人称身份回应。根据检测到的情绪 {emotions}，提供针对性的支持和建议。
     Input: {user_input}
     """
 
@@ -63,7 +63,7 @@ def process_user_input(current_user, user_input, history: list):
         "作为一名心理咨询师，",
         "作为您的心理健康助手，",
         "作为一个AI助手，",
-        "作为心灵伙伴，"
+        "作为心灵疗愈之旅，"
     ]
 
     for phrase in third_person_phrases:

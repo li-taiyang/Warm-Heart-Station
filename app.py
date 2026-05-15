@@ -55,12 +55,12 @@ is_logged_in = False
 
 
 def create_gradio_interface():
-    with gr.Blocks(title="心灵伙伴 - AI心理健康助手", theme=gr.themes.Soft()) as _interface:
+    with gr.Blocks(title="心灵疗愈之旅 - AI心理健康助手", theme=gr.themes.Soft()) as _interface:
         current_user = gr.State({"id": None, "name": None, "is_admin": False})
 
         # 用户认证面板
         with gr.Column(visible=True) as auth_panel:
-            gr.Markdown("# 🌟 心灵伙伴 - 您的AI心理健康助手")
+            gr.Markdown("# 🌟 心灵疗愈之旅 - 您的AI心理健康助手")
             with gr.Tabs():
                 with gr.Tab("登录", id="login"):
                     login_username = gr.Textbox(label="用户名")
@@ -80,7 +80,7 @@ def create_gradio_interface():
             current_user_display = gr.Markdown("### 当前用户：未登录")
             # 主对话选项卡
             with gr.Tab("主对话"):
-                gr.Markdown("# 🌟 心灵伙伴 - 您的AI心理健康助手")
+                gr.Markdown("# 🌟 心灵疗愈之旅 - 您的AI心理健康助手")
                 with gr.Row():
                     with gr.Column(scale=3):
                         chatbot = gr.Chatbot(height=400, type='messages')
@@ -399,7 +399,7 @@ def create_gradio_interface():
         relaxation_type.change(update_relaxation_guide, relaxation_type, relaxation_guide)
 
         # 主对话功能
-        welcome_message = "你好！我是你的心灵伙伴，很高兴能和你交流。请告诉我你最近的感受或者有什么想聊的？"
+        welcome_message = "你好！我是你的心灵疗愈之旅，很高兴能和你交流。请告诉我你最近的感受或者有什么想聊的？"
 
         def set_welcome_message():
             return [{"role": "assistant", "content": welcome_message}]

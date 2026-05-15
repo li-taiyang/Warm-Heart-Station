@@ -2,7 +2,7 @@
 FROM python:3.10-slim AS base
 SHELL ["/bin/bash", "-c"]
 
-WORKDIR /resonant-soul
+WORKDIR /xin-ling-liao-yu-zhi-lv
 
 ARG NEED_MIRROR=1
 
@@ -21,7 +21,7 @@ ENV PATH=/root/.local/bin:$PATH
 # builder stage
 FROM base AS builder
 
-WORKDIR /resonant-soul
+WORKDIR /xin-ling-liao-yu-zhi-lv
 
 COPY pyproject.toml uv.lock ./
 
@@ -33,15 +33,15 @@ RUN --mount=type=cache,id=ragflow_uv,target=/root/.cache/uv,sharing=locked \
 # production stage
 FROM base AS production
 
-WORKDIR /resonant-soul
+WORKDIR /xin-ling-liao-yu-zhi-lv
 
 RUN groupadd -r appuser && useradd -r -g appuser appuser
 
-ENV VIRTUAL_ENV=/resonant-soul/.venv
+ENV VIRTUAL_ENV=/xin-ling-liao-yu-zhi-lv/.venv
 COPY --from=builder ${VIRTUAL_ENV} ${VIRTUAL_ENV}
 ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
 
-ENV PYTHONPATH=/resonant-soul/
+ENV PYTHONPATH=/xin-ling-liao-yu-zhi-lv/
 
 COPY api api
 COPY conf conf

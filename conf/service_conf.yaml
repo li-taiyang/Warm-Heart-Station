@@ -1,6 +1,6 @@
 llm:
-  model_type: 'Qwen/Qwen2.5-7B-Instruct'
-  model_url: 'https://api-inference.modelscope.cn/v1/'
+  model_type: "deepseek-v4-pro"
+  model_url: "https://api.deepseek.com"
   api_key: ''  # set via LLM_API_KEY env var instead
 admin:
   username: 'admin'

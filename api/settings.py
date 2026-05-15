@@ -31,8 +31,15 @@ def init_settings():
 
     LLM = get_base_config("llm")
     api_key = os.getenv('LLM_API_KEY') or LLM.get('api_key', '')
-    if api_key:
-        api_key = decrypt_api_key(api_key, generate_key())
+    if not api_key:
+        raise ValueError(
+            "LLM_API_KEY 未设置。请在项目根目录的 .env 文件中设置 LLM_API_KEY=你的API密钥"
+        )
+    if not api_key.startswith('sk-') and not api_key.startswith('fk'):
+        try:
+            api_key = decrypt_api_key(api_key, generate_key())
+        except Exception:
+            pass
 
     CHAT_MDL = ModelFactory.create(
         model_platform=ModelPlatformType.OPENAI_COMPATIBLE_MODEL,

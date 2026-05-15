@@ -14,7 +14,7 @@ from api.db.init_data import init_web_data
 from api.utils import show_configs
 from api.utils.log_utils import initRootLogger
 
-initRootLogger("resonant-soul")
+initRootLogger("xin-ling-liao-yu-zhi-lv")
 
 logging.info(r"""
 ______                                  _     _____             _ 
