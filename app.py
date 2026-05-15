@@ -54,45 +54,745 @@ relaxation_guides = {
 is_logged_in = False
 
 
+AUTH_CSS = """
+/* ===== CSS Variables: Light & Dark ===== */
+:root, [data-theme="light"] {
+    --bg-page: #fef3e8;
+    --bg-gradient: linear-gradient(135deg, #fef3e8 0%, #ffe8d6 30%, #fce4d4 60%, #fdf0e6 100%);
+    --bg-card: #ffffff;
+    --bg-input: #fdfaf7;
+    --bg-tab-nav: #faf5f0;
+    --bg-tab-active: #ffffff;
+    --text-title: #e07b3c;
+    --text-subtitle: #b8a08a;
+    --text-label: #6b5a4e;
+    --text-body: #444444;
+    --text-status: #5a9e6f;
+    --border-input: #f0e0d0;
+    --border-focus: #f08c4b;
+    --shadow-card: 0 4px 6px rgba(240,140,75,0.06), 0 10px 40px rgba(240,140,75,0.10);
+    --shadow-btn: 0 4px 14px rgba(240,140,75,0.28);
+    --shadow-btn-hover: 0 6px 20px rgba(240,140,75,0.38);
+    --shadow-tab: 0 2px 8px rgba(240,140,75,0.12);
+    --btn-gradient: linear-gradient(135deg, #f08c4b 0%, #f5a623 100%);
+    --btn-gradient-hover: linear-gradient(135deg, #e07b3c 0%, #f08c4b 100%);
+    --toggle-bg: #faf5f0;
+    --toggle-text: #b8a08a;
+}
+
+[data-theme="dark"] {
+    --bg-page: #121212;
+    --bg-gradient: linear-gradient(135deg, #0f0f1a 0%, #16162a 50%, #0f0f1a 100%);
+    --bg-card: #1e1e2e;
+    --bg-input: #2a2a3e;
+    --bg-tab-nav: #2a2a3e;
+    --bg-tab-active: #3a3a50;
+    --text-title: #f0a060;
+    --text-subtitle: #8888a0;
+    --text-label: #a0a0b8;
+    --text-body: #c0c0d0;
+    --text-status: #6fcf8f;
+    --border-input: #3a3a50;
+    --border-focus: #f0a060;
+    --shadow-card: 0 4px 6px rgba(0,0,0,0.3), 0 10px 40px rgba(0,0,0,0.4);
+    --shadow-btn: 0 4px 14px rgba(240,160,96,0.2);
+    --shadow-btn-hover: 0 6px 20px rgba(240,160,96,0.3);
+    --shadow-tab: 0 2px 8px rgba(0,0,0,0.3);
+    --btn-gradient: linear-gradient(135deg, #e08040 0%, #f0a060 100%);
+    --btn-gradient-hover: linear-gradient(135deg, #d07030 0%, #e09050 100%);
+    --toggle-bg: #2a2a3e;
+    --toggle-text: #8888a0;
+}
+
+/* ===== Global ===== */
+html, body, .gradio-container, .contain, .app, #root {
+    background: var(--bg-page) !important;
+    color: var(--text-body) !important;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* ===== Theme Toggle Button ===== */
+#theme-toggle-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0;
+    position: relative;
+    z-index: 10;
+}
+#theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--toggle-text);
+    background: var(--toggle-bg);
+    border: 1.5px solid var(--border-input);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+    line-height: 1;
+}
+#theme-toggle:hover {
+    border-color: var(--border-focus);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+#theme-toggle .icon-sun, #theme-toggle .icon-moon {
+    font-size: 16px;
+    line-height: 1;
+}
+[data-theme="light"] #theme-toggle .icon-moon { display: inline; }
+[data-theme="light"] #theme-toggle .icon-sun  { display: none;  }
+[data-theme="dark"]  #theme-toggle .icon-moon { display: none;  }
+[data-theme="dark"]  #theme-toggle .icon-sun  { display: inline; }
+
+/* ===== Auth Panel ===== */
+#auth-panel {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: background 0.35s ease;
+}
+#auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-card);
+    border-radius: 24px;
+    box-shadow: var(--shadow-card);
+    padding: 44px 40px 36px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+#auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+#auth-header .icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+    display: block;
+}
+#auth-header .title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-title);
+    margin: 0 0 6px;
+    letter-spacing: 0.02em;
+    transition: color 0.35s ease;
+}
+#auth-header .subtitle {
+    font-size: 14px;
+    color: var(--text-subtitle);
+    font-weight: 400;
+    margin: 0;
+    transition: color 0.35s ease;
+}
+
+/* ===== Tabs ===== */
+#auth-tabs {
+    border: none;
+}
+#auth-tabs .tab-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 28px;
+    background: var(--bg-tab-nav);
+    border-radius: 12px;
+    padding: 4px;
+    transition: background 0.35s ease;
+}
+#auth-tabs button {
+    flex: 1;
+    padding: 10px 0;
+    font-size: 15px;
+    font-weight: 500;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--toggle-text);
+    background: transparent;
+    transition: all 0.25s ease;
+}
+#auth-tabs button.selected {
+    background: var(--bg-tab-active);
+    color: var(--text-title);
+    font-weight: 600;
+    box-shadow: var(--shadow-tab);
+}
+
+/* ===== Form Inputs ===== */
+#auth-card input[type="text"],
+#auth-card input[type="password"] {
+    border: 1.5px solid var(--border-input) !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+    background: var(--bg-input) !important;
+    color: var(--text-body) !important;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.35s, color 0.35s !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+#auth-card input[type="text"]:focus,
+#auth-card input[type="password"]:focus {
+    border-color: var(--border-focus) !important;
+    box-shadow: 0 0 0 3px rgba(240,140,75,0.10) !important;
+    outline: none !important;
+}
+#auth-card label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-label);
+    margin-bottom: 6px;
+}
+
+/* ===== Buttons ===== */
+#login-btn, #register-btn {
+    width: 100% !important;
+    padding: 13px 0 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    border-radius: 12px !important;
+    border: none !important;
+    background: var(--btn-gradient) !important;
+    color: #ffffff !important;
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+    letter-spacing: 0.03em !important;
+    box-shadow: var(--shadow-btn) !important;
+    margin-top: 8px !important;
+}
+#login-btn:hover, #register-btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-btn-hover) !important;
+    background: var(--btn-gradient-hover) !important;
+}
+
+/* ===== Status Text ===== */
+#login-status label,
+#reg-status label {
+    display: none !important;
+}
+#login-status textarea,
+#reg-status textarea {
+    text-align: center !important;
+    margin-top: 8px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    border: none !important;
+    background: transparent !important;
+    resize: none !important;
+    color: var(--text-status) !important;
+}
+
+/* ===== Tab Container ===== */
+#auth-tabs .tab-container {
+    padding: 0 !important;
+}
+
+/* ===== Dark mode: Gradio component overrides ===== */
+[data-theme="dark"] .gradio-container,
+[data-theme="dark"] .contain,
+[data-theme="dark"] .app {
+    background: var(--bg-page) !important;
+}
+[data-theme="dark"] .gradio-container *,
+[data-theme="dark"] .prose,
+[data-theme="dark"] .markdown,
+[data-theme="dark"] p,
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6 {
+    color: var(--text-body) !important;
+}
+[data-theme="dark"] label {
+    color: var(--text-label) !important;
+}
+[data-theme="dark"] textarea,
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="password"],
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] select {
+    background: var(--bg-input) !important;
+    color: var(--text-body) !important;
+    border-color: var(--border-input) !important;
+}
+[data-theme="dark"] .tab-nav {
+    background: var(--bg-tab-nav) !important;
+}
+[data-theme="dark"] .tab-nav button {
+    color: var(--text-subtitle) !important;
+}
+[data-theme="dark"] .tab-nav button.selected {
+    background: var(--bg-tab-active) !important;
+    color: var(--text-title) !important;
+}
+[data-theme="dark"] table,
+[data-theme="dark"] .dataframe,
+[data-theme="dark"] .table-wrap {
+    background: var(--bg-card) !important;
+    color: var(--text-body) !important;
+}
+[data-theme="dark"] th {
+    background: var(--bg-tab-nav) !important;
+    color: var(--text-label) !important;
+}
+[data-theme="dark"] td {
+    border-color: var(--border-input) !important;
+}
+[data-theme="dark"] button:not(#login-btn):not(#register-btn) {
+    background: var(--bg-tab-nav) !important;
+    color: var(--text-body) !important;
+    border-color: var(--border-input) !important;
+}
+
+/* ===== Cartoon Mascot ===== */
+.mascot-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px 20px 12px;
+    flex-wrap: wrap;
+    position: relative;
+}
+.mascot-wrap {
+    position: relative;
+    width: 110px;
+    height: 130px;
+    flex-shrink: 0;
+}
+.mascot {
+    position: relative;
+    animation: mascot-float 3s ease-in-out infinite;
+}
+@keyframes mascot-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.mascot-body {
+    width: 90px;
+    height: 96px;
+    background: linear-gradient(180deg, #ffb347 0%, #f08c4b 100%);
+    border-radius: 45px 45px 40px 40px;
+    position: relative;
+    margin: 0 auto;
+    box-shadow: 0 6px 20px rgba(240,140,75,0.30), inset 0 -8px 16px rgba(0,0,0,0.08);
+}
+/* ears */
+.mascot-body::before,
+.mascot-body::after {
+    content: '';
+    position: absolute;
+    top: -14px;
+    width: 26px;
+    height: 30px;
+    background: #f08c4b;
+    border-radius: 50% 50% 30% 30%;
+    z-index: -1;
+}
+.mascot-body::before { left: 8px; transform: rotate(-15deg); }
+.mascot-body::after  { right: 8px; transform: rotate(15deg); }
+/* inner ear */
+.mascot-inner-ear {
+    position: absolute;
+    top: -8px;
+    width: 14px;
+    height: 16px;
+    background: #fdd6b0;
+    border-radius: 50% 50% 30% 30%;
+    z-index: -1;
+}
+.mascot-inner-ear.left  { left: 14px; transform: rotate(-15deg); }
+.mascot-inner-ear.right { right: 14px; transform: rotate(15deg); }
+/* eyes */
+.mascot-eyes {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 28px;
+    position: relative;
+    z-index: 2;
+}
+.mascot-eye {
+    width: 14px;
+    height: 16px;
+    background: #3d2b1f;
+    border-radius: 50%;
+    position: relative;
+    animation: mascot-blink 4s ease-in-out infinite;
+}
+@keyframes mascot-blink {
+    0%, 45%, 55%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.1); }
+}
+.mascot-eye::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #fff;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+}
+/* cheeks */
+.mascot-cheeks {
+    display: flex;
+    justify-content: center;
+    gap: 38px;
+    position: relative;
+    z-index: 2;
+    margin-top: 4px;
+}
+.mascot-cheek {
+    width: 16px;
+    height: 10px;
+    background: rgba(255,150,150,0.45);
+    border-radius: 50%;
+}
+/* mouth */
+.mascot-mouth {
+    width: 16px;
+    height: 8px;
+    border-bottom: 2.5px solid #c06a3a;
+    border-radius: 0 0 10px 10px;
+    margin: 6px auto 0;
+    position: relative;
+    z-index: 2;
+}
+/* belly */
+.mascot-belly {
+    width: 46px;
+    height: 36px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+/* ground shadow */
+.mascot-shadow {
+    width: 64px;
+    height: 10px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 50%;
+    margin: 6px auto 0;
+    animation: shadow-pulse 3s ease-in-out infinite;
+}
+@keyframes shadow-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(0.75); opacity: 0.35; }
+}
+
+/* floating decorations */
+.float-decos { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; }
+.deco { position: absolute; font-size: 16px; animation: deco-float 3s ease-in-out infinite; opacity: 0.7; }
+.deco.d1 { top: 10px; left: -10px; animation-delay: 0s; font-size: 14px; }
+.deco.d2 { top: -5px; right: -8px; animation-delay: 0.8s; font-size: 12px; }
+.deco.d3 { top: 45px; left: -18px; animation-delay: 1.6s; font-size: 11px; }
+.deco.d4 { top: 35px; right: -16px; animation-delay: 2.2s; font-size: 13px; }
+@keyframes deco-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(10deg); }
+}
+
+/* welcome banner beside mascot */
+.mascot-banner {
+    flex: 1;
+    min-width: 200px;
+    max-width: 440px;
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    transition: background 0.35s ease;
+}
+.mascot-banner::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 40px;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 12px solid var(--bg-card);
+    transition: border-right-color 0.35s ease;
+}
+.mascot-banner .greeting {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-title);
+    margin: 0 0 4px;
+}
+.mascot-banner .tip {
+    font-size: 13px;
+    color: var(--text-subtitle);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ===== Enhanced Main Panel ===== */
+#main_panel {
+    min-height: 100vh;
+    background: var(--bg-page);
+    transition: background 0.35s ease;
+}
+#main_panel > .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* playful tab styling for main panel */
+#main_panel .tab-nav {
+    background: var(--bg-tab-nav) !important;
+    border-radius: 14px !important;
+    padding: 4px !important;
+    gap: 2px !important;
+    transition: background 0.35s ease;
+}
+#main_panel .tab-nav button {
+    border-radius: 11px !important;
+    padding: 10px 20px !important;
+    font-weight: 500 !important;
+    transition: all 0.25s ease !important;
+    color: var(--text-subtitle) !important;
+}
+#main_panel .tab-nav button.selected {
+    background: var(--bg-tab-active) !important;
+    color: var(--text-title) !important;
+    font-weight: 600 !important;
+    box-shadow: var(--shadow-tab) !important;
+}
+
+/* chatbot area */
+#main_panel .chatbot {
+    border-radius: 16px !important;
+    overflow: hidden !important;
+}
+
+/* ===== Dark mode: Chatbot ===== */
+[data-theme="dark"] .chatbot,
+[data-theme="dark"] .chatbot > div {
+    background: #1a1a2a !important;
+}
+[data-theme="dark"] .chatbot .message-wrap,
+[data-theme="dark"] .chatbot .bubble-wrap {
+    background: transparent !important;
+}
+/* user messages (right side) */
+[data-theme="dark"] .chatbot .user,
+[data-theme="dark"] .chatbot .user-message,
+[data-theme="dark"] .chatbot [class*="user"] .bubble,
+[data-theme="dark"] .chatbot .bubble-row.user {
+    background: #3a2a1a !important;
+    color: #f0d0b0 !important;
+}
+[data-theme="dark"] .chatbot .user .message,
+[data-theme="dark"] .chatbot .user-message .message {
+    color: #f0d0b0 !important;
+}
+/* bot messages (left side) */
+[data-theme="dark"] .chatbot .bot,
+[data-theme="dark"] .chatbot .bot-message,
+[data-theme="dark"] .chatbot [class*="bot"] .bubble,
+[data-theme="dark"] .chatbot .bubble-row.bot,
+[data-theme="dark"] .chatbot .assistant-message {
+    background: #2a2a3e !important;
+    color: #d0d0e0 !important;
+}
+[data-theme="dark"] .chatbot .bot .message,
+[data-theme="dark"] .chatbot .bot-message .message,
+[data-theme="dark"] .chatbot .assistant-message .message {
+    color: #d0d0e0 !important;
+}
+/* message bubble common */
+[data-theme="dark"] .chatbot .bubble {
+    background: #2a2a3e !important;
+    color: #d0d0e0 !important;
+    border: 1px solid #3a3a50 !important;
+}
+/* chatbot input area */
+[data-theme="dark"] .chatbot .input-area,
+[data-theme="dark"] .chatbot .chat-input,
+[data-theme="dark"] .chatbot footer {
+    background: #1e1e2e !important;
+    border-top: 1px solid #3a3a50 !important;
+}
+[data-theme="dark"] .chatbot input[type="text"],
+[data-theme="dark"] .chatbot textarea {
+    background: #2a2a3e !important;
+    color: #d0d0e0 !important;
+    border-color: #3a3a50 !important;
+}
+/* message content */
+[data-theme="dark"] .chatbot .message p,
+[data-theme="dark"] .chatbot .message div,
+[data-theme="dark"] .chatbot .message span {
+    color: inherit !important;
+}
+"""
+
 def create_gradio_interface():
-    with gr.Blocks(title="暖心驿站 - AI心理健康助手", theme=gr.themes.Soft()) as _interface:
+    with gr.Blocks(
+        title="暖心驿站 - AI心理健康助手",
+        theme=gr.themes.Soft(),
+        css=AUTH_CSS,
+        head="""
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>html{visibility:hidden;}</style>
+        <script>
+        (function() {
+            var saved = localStorage.getItem('rs-theme') || 'light';
+            document.documentElement.setAttribute('data-theme', saved);
+            document.documentElement.style.visibility = 'visible';
+            window.__toggleTheme = function() {
+                var cur = document.documentElement.getAttribute('data-theme');
+                var next = cur === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('rs-theme', next);
+            };
+        })();
+        </script>
+        """
+    ) as _interface:
         current_user = gr.State({"id": None, "name": None, "is_admin": False})
 
         # 用户认证面板
-        with gr.Column(visible=True) as auth_panel:
-            gr.Markdown("# 🌟 暖心驿站 - 您的AI心理健康助手")
-            with gr.Tabs():
-                with gr.Tab("登录", id="login"):
-                    login_username = gr.Textbox(label="用户名")
-                    login_password = gr.Textbox(label="密码", type="password")
-                    login_btn = gr.Button("登录")
-                    login_status = gr.Textbox(label="登录状态", interactive=False)
+        with gr.Column(visible=True, elem_id="auth-panel") as auth_panel:
+            with gr.Column(elem_id="auth-card"):
+                gr.HTML("""
+                <div id="theme-toggle-wrap">
+                    <button id="theme-toggle" onclick="__toggleTheme()" title="切换浅色/深色主题">
+                        <span class="icon-sun">☀️</span>
+                        <span class="icon-moon">🌙</span>
+                        <span class="toggle-label">主题</span>
+                    </button>
+                </div>
+                <div id="auth-header">
+                    <span class="icon">🏠</span>
+                    <h1 class="title">暖心驿站</h1>
+                    <p class="subtitle">您的 AI 心理健康助手 · 随时倾听，温暖陪伴</p>
+                </div>
+                """)
+                with gr.Tabs(elem_id="auth-tabs"):
+                    with gr.Tab("登录", id="login"):
+                        login_username = gr.Textbox(
+                            label="用户名",
+                            placeholder="请输入您的用户名",
+                            elem_id="login-username"
+                        )
+                        login_password = gr.Textbox(
+                            label="密码",
+                            type="password",
+                            placeholder="请输入您的密码",
+                            elem_id="login-password"
+                        )
+                        login_btn = gr.Button("登  录", elem_id="login-btn")
+                        login_status = gr.Textbox(
+                            label="登录状态",
+                            interactive=False,
+                            visible=True,
+                            elem_id="login-status"
+                        )
 
-                with gr.Tab("注册", id="register"):
-                    register_username = gr.Textbox(label="用户名")
-                    register_password = gr.Textbox(label="密码", type="password")
-                    register_name_nick = gr.Textbox(label="昵称")
-                    register_btn = gr.Button("注册")
-                    register_status = gr.Textbox(label="注册状态", interactive=False)
+                    with gr.Tab("注册", id="register"):
+                        register_username = gr.Textbox(
+                            label="用户名",
+                            placeholder="请设置用户名（字母数字组合）",
+                            elem_id="reg-username"
+                        )
+                        register_name_nick = gr.Textbox(
+                            label="昵称",
+                            placeholder="希望我们怎么称呼您？",
+                            elem_id="reg-nickname"
+                        )
+                        register_password = gr.Textbox(
+                            label="密码",
+                            type="password",
+                            placeholder="请设置密码（至少8位）",
+                            elem_id="reg-password"
+                        )
+                        register_btn = gr.Button("注  册", elem_id="register-btn")
+                        register_status = gr.Textbox(
+                            label="注册状态",
+                            interactive=False,
+                            visible=True,
+                            elem_id="reg-status"
+                        )
 
         with gr.Column(visible=False, elem_id="main_panel") as main_panel:
-            # 修改Markdown为动态显示
+            # 主题切换按钮（登录后可见）
+            gr.HTML("""
+            <div id="theme-toggle-wrap" style="padding: 8px 12px;">
+                <button id="theme-toggle" onclick="__toggleTheme()" title="切换浅色/深色主题">
+                    <span class="icon-sun">☀️</span>
+                    <span class="icon-moon">🌙</span>
+                    <span class="toggle-label">主题</span>
+                </button>
+            </div>
+            """)
+            # 卡通吉祥物区域
+            gr.HTML("""
+            <div class="mascot-area">
+                <div class="mascot-wrap">
+                    <div class="mascot">
+                        <div class="mascot-body">
+                            <div class="mascot-inner-ear left"></div>
+                            <div class="mascot-inner-ear right"></div>
+                            <div class="mascot-eyes">
+                                <div class="mascot-eye"></div>
+                                <div class="mascot-eye"></div>
+                            </div>
+                            <div class="mascot-cheeks">
+                                <div class="mascot-cheek"></div>
+                                <div class="mascot-cheek"></div>
+                            </div>
+                            <div class="mascot-mouth"></div>
+                            <div class="mascot-belly"></div>
+                        </div>
+                        <div class="mascot-shadow"></div>
+                    </div>
+                    <div class="float-decos">
+                        <span class="deco d1">❤️</span>
+                        <span class="deco d2">✨</span>
+                        <span class="deco d3">💕</span>
+                        <span class="deco d4">🌟</span>
+                    </div>
+                </div>
+                <div class="mascot-banner">
+                    <p class="greeting">你好呀，我是小暖！</p>
+                    <p class="tip">无论你此刻心情如何，我都在这儿陪着你。来和我聊聊天吧 ~</p>
+                </div>
+            </div>
+            """)
             current_user_display = gr.Markdown("### 当前用户：未登录")
             # 主对话选项卡
             with gr.Tab("主对话"):
-                gr.Markdown("# 🌟 暖心驿站 - 您的AI心理健康助手")
+                gr.Markdown("## 💬 和 小暖 聊聊天吧")
                 with gr.Row():
                     with gr.Column(scale=3):
-                        chatbot = gr.Chatbot(height=400, type='messages')
-                        input_text = gr.Textbox(label="在这里输入您想说的话...",
+                        chatbot = gr.Chatbot(height=400, type='messages', label="🤖 和小暖对话中")
+                        input_text = gr.Textbox(label="💭 在这里输入您想说的话...",
                                                 placeholder="请告诉我您的想法或感受...",
                                                 submit_btn=True,
                                                 stop_btn=True)
                     with gr.Column(scale=1):
-                        emotion_chart = gr.Plot(label="Emotion Trend")
+                        emotion_chart = gr.Plot(label="🌈 情绪趋势")
 
-            with gr.Tab("心理评估"):
-                gr.Markdown("## 焦虑自评量表(SAS)")
+            with gr.Tab("📋 心理评估"):
+                gr.Markdown("## 📋 焦虑自评量表 (SAS)")
                 gr.Markdown("""
                 ### 评分说明：
                 1 = 很少或没有</br>
@@ -129,7 +829,7 @@ def create_gradio_interface():
                         outputs=sas_result
                     )
 
-            with gr.Tab("放松训练"):
+            with gr.Tab("🧘 放松训练"):
                 relaxation_type = gr.Radio(
                     choices=list(relaxation_guides.keys()),
                     label="选择放松训练类型"
@@ -143,8 +843,8 @@ def create_gradio_interface():
                         for entry in DIARY_ENTRIES]
                 return data
 
-            with gr.Tab("情绪日记"):
-                gr.Markdown("## 我的情绪日记")
+            with gr.Tab("📔 情绪日记"):
+                gr.Markdown("## 📔 我的情绪日记")
                 diary_list = gr.Dataframe(
                     headers=["日期", "内容", "情绪"],
                     label="日记记录"
@@ -160,8 +860,8 @@ def create_gradio_interface():
                                 outputs=diary_list)
 
             # 添加统计分析标签页
-            with gr.Tab("统计分析"):
-                gr.Markdown("## 使用统计")
+            with gr.Tab("📊 统计分析"):
+                gr.Markdown("## 📊 使用统计")
                 stats_plot = gr.Plot()
                 refresh_btn = gr.Button("刷新统计数据")
 
@@ -182,8 +882,8 @@ def create_gradio_interface():
                 stats_plot.value = generate_stats_charts(user_id)
                 stats_text.value = get_stats_text(user_id)
 
-            with gr.Tab("用户信息"):
-                gr.Markdown("## 个人信息管理")
+            with gr.Tab("👤 用户信息"):
+                gr.Markdown("## 👤 个人信息管理")
 
                 # 用户信息展示
                 with gr.Column():
@@ -232,7 +932,7 @@ def create_gradio_interface():
                 )
 
             # 添加管理员标签页
-            with gr.Tab("管理员功能", visible=False) as admin_tab:
+            with gr.Tab("⚙️ 管理员功能", visible=False) as admin_tab:
                 gr.Markdown("## 用户管理")
 
                 # 用户列表
@@ -399,7 +1099,7 @@ def create_gradio_interface():
         relaxation_type.change(update_relaxation_guide, relaxation_type, relaxation_guide)
 
         # 主对话功能
-        welcome_message = "你好！我是你的暖心驿站，很高兴能和你交流。请告诉我你最近的感受或者有什么想聊的？"
+        welcome_message = "你好呀！我是小暖，你的专属心灵小伙伴~ 无论你想聊聊心事、放松一下，还是随便说点什么，我都在这儿认真听着呢！今天过得怎么样呀？"
 
         def set_welcome_message():
             return [{"role": "assistant", "content": welcome_message}]
