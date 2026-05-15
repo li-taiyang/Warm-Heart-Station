@@ -56,7 +56,7 @@ is_logged_in = False
 
 AUTH_CSS = """
 /* ===== CSS Variables: Light & Dark ===== */
-:root, [data-theme="light"] {
+:root {
     --bg-page: #fef3e8;
     --bg-gradient: linear-gradient(135deg, #fef3e8 0%, #ffe8d6 30%, #fce4d4 60%, #fdf0e6 100%);
     --bg-card: #ffffff;
@@ -80,7 +80,7 @@ AUTH_CSS = """
     --toggle-text: #b8a08a;
 }
 
-[data-theme="dark"] {
+.dark {
     --bg-page: #121212;
     --bg-gradient: linear-gradient(135deg, #0f0f1a 0%, #16162a 50%, #0f0f1a 100%);
     --bg-card: #1e1e2e;
@@ -109,6 +109,53 @@ html, body, .gradio-container, .contain, .app, #root {
     background: var(--bg-page) !important;
     color: var(--text-body) !important;
     transition: background 0.35s ease, color 0.35s ease;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
+}
+.gradio-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+/* base button resets */
+button, .gr-button {
+    border-radius: 10px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+button:hover, .gr-button:hover {
+    opacity: 0.9;
+}
+/* textarea / input base */
+textarea, input[type="text"], input[type="password"], input[type="number"] {
+    border-radius: 10px !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+}
+/* markdown / prose */
+.prose, .md, .markdown {
+    color: var(--text-body) !important;
+}
+/* dataframes */
+table, .dataframe {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+}
+th {
+    background: var(--bg-tab-nav) !important;
+    color: var(--text-label) !important;
+    font-weight: 600 !important;
+    padding: 10px 14px !important;
+}
+td {
+    padding: 8px 14px !important;
+    border-color: var(--border-input) !important;
+}
+/* slider */
+.gr-slider input[type="range"] {
+    accent-color: var(--border-focus);
+}
+/* radio */
+.gr-radio label {
+    color: var(--text-label) !important;
 }
 
 /* ===== Theme Toggle Button ===== */
@@ -143,10 +190,12 @@ html, body, .gradio-container, .contain, .app, #root {
     font-size: 16px;
     line-height: 1;
 }
-[data-theme="light"] #theme-toggle .icon-moon { display: inline; }
-[data-theme="light"] #theme-toggle .icon-sun  { display: none;  }
-[data-theme="dark"]  #theme-toggle .icon-moon { display: none;  }
-[data-theme="dark"]  #theme-toggle .icon-sun  { display: inline; }
+.dark #theme-toggle .icon-sun  { display: inline; }
+
+/* Light mode (default): show moon, hide sun */
+#theme-toggle .icon-moon { display: inline; }
+#theme-toggle .icon-sun  { display: none;  }
+.dark #theme-toggle .icon-moon { display: none;  }
 
 /* ===== Auth Panel ===== */
 #auth-panel {
@@ -299,55 +348,55 @@ html, body, .gradio-container, .contain, .app, #root {
 }
 
 /* ===== Dark mode: Gradio component overrides ===== */
-[data-theme="dark"] .gradio-container,
-[data-theme="dark"] .contain,
-[data-theme="dark"] .app {
+.dark .gradio-container,
+.dark .contain,
+.dark .app {
     background: var(--bg-page) !important;
 }
-[data-theme="dark"] .gradio-container *,
-[data-theme="dark"] .prose,
-[data-theme="dark"] .markdown,
-[data-theme="dark"] p,
-[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
-[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6 {
+.dark .gradio-container *,
+.dark .prose,
+.dark .markdown,
+.dark p,
+.dark h1, .dark h2, .dark h3,
+.dark h4, .dark h5, .dark h6 {
     color: var(--text-body) !important;
 }
-[data-theme="dark"] label {
+.dark label {
     color: var(--text-label) !important;
 }
-[data-theme="dark"] textarea,
-[data-theme="dark"] input[type="text"],
-[data-theme="dark"] input[type="password"],
-[data-theme="dark"] input[type="number"],
-[data-theme="dark"] select {
+.dark textarea,
+.dark input[type="text"],
+.dark input[type="password"],
+.dark input[type="number"],
+.dark select {
     background: var(--bg-input) !important;
     color: var(--text-body) !important;
     border-color: var(--border-input) !important;
 }
-[data-theme="dark"] .tab-nav {
+.dark .tab-nav {
     background: var(--bg-tab-nav) !important;
 }
-[data-theme="dark"] .tab-nav button {
+.dark .tab-nav button {
     color: var(--text-subtitle) !important;
 }
-[data-theme="dark"] .tab-nav button.selected {
+.dark .tab-nav button.selected {
     background: var(--bg-tab-active) !important;
     color: var(--text-title) !important;
 }
-[data-theme="dark"] table,
-[data-theme="dark"] .dataframe,
-[data-theme="dark"] .table-wrap {
+.dark table,
+.dark .dataframe,
+.dark .table-wrap {
     background: var(--bg-card) !important;
     color: var(--text-body) !important;
 }
-[data-theme="dark"] th {
+.dark th {
     background: var(--bg-tab-nav) !important;
     color: var(--text-label) !important;
 }
-[data-theme="dark"] td {
+.dark td {
     border-color: var(--border-input) !important;
 }
-[data-theme="dark"] button:not(#login-btn):not(#register-btn) {
+.dark button:not(#login-btn):not(#register-btn) {
     background: var(--bg-tab-nav) !important;
     color: var(--text-body) !important;
     border-color: var(--border-input) !important;
@@ -583,63 +632,63 @@ html, body, .gradio-container, .contain, .app, #root {
 }
 
 /* ===== Dark mode: Chatbot ===== */
-[data-theme="dark"] .chatbot,
-[data-theme="dark"] .chatbot > div {
+.dark .chatbot,
+.dark .chatbot > div {
     background: #1a1a2a !important;
 }
-[data-theme="dark"] .chatbot .message-wrap,
-[data-theme="dark"] .chatbot .bubble-wrap {
+.dark .chatbot .message-wrap,
+.dark .chatbot .bubble-wrap {
     background: transparent !important;
 }
 /* user messages (right side) */
-[data-theme="dark"] .chatbot .user,
-[data-theme="dark"] .chatbot .user-message,
-[data-theme="dark"] .chatbot [class*="user"] .bubble,
-[data-theme="dark"] .chatbot .bubble-row.user {
+.dark .chatbot .user,
+.dark .chatbot .user-message,
+.dark .chatbot [class*="user"] .bubble,
+.dark .chatbot .bubble-row.user {
     background: #3a2a1a !important;
     color: #f0d0b0 !important;
 }
-[data-theme="dark"] .chatbot .user .message,
-[data-theme="dark"] .chatbot .user-message .message {
+.dark .chatbot .user .message,
+.dark .chatbot .user-message .message {
     color: #f0d0b0 !important;
 }
 /* bot messages (left side) */
-[data-theme="dark"] .chatbot .bot,
-[data-theme="dark"] .chatbot .bot-message,
-[data-theme="dark"] .chatbot [class*="bot"] .bubble,
-[data-theme="dark"] .chatbot .bubble-row.bot,
-[data-theme="dark"] .chatbot .assistant-message {
+.dark .chatbot .bot,
+.dark .chatbot .bot-message,
+.dark .chatbot [class*="bot"] .bubble,
+.dark .chatbot .bubble-row.bot,
+.dark .chatbot .assistant-message {
     background: #2a2a3e !important;
     color: #d0d0e0 !important;
 }
-[data-theme="dark"] .chatbot .bot .message,
-[data-theme="dark"] .chatbot .bot-message .message,
-[data-theme="dark"] .chatbot .assistant-message .message {
+.dark .chatbot .bot .message,
+.dark .chatbot .bot-message .message,
+.dark .chatbot .assistant-message .message {
     color: #d0d0e0 !important;
 }
 /* message bubble common */
-[data-theme="dark"] .chatbot .bubble {
+.dark .chatbot .bubble {
     background: #2a2a3e !important;
     color: #d0d0e0 !important;
     border: 1px solid #3a3a50 !important;
 }
 /* chatbot input area */
-[data-theme="dark"] .chatbot .input-area,
-[data-theme="dark"] .chatbot .chat-input,
-[data-theme="dark"] .chatbot footer {
+.dark .chatbot .input-area,
+.dark .chatbot .chat-input,
+.dark .chatbot footer {
     background: #1e1e2e !important;
     border-top: 1px solid #3a3a50 !important;
 }
-[data-theme="dark"] .chatbot input[type="text"],
-[data-theme="dark"] .chatbot textarea {
+.dark .chatbot input[type="text"],
+.dark .chatbot textarea {
     background: #2a2a3e !important;
     color: #d0d0e0 !important;
     border-color: #3a3a50 !important;
 }
 /* message content */
-[data-theme="dark"] .chatbot .message p,
-[data-theme="dark"] .chatbot .message div,
-[data-theme="dark"] .chatbot .message span {
+.dark .chatbot .message p,
+.dark .chatbot .message div,
+.dark .chatbot .message span {
     color: inherit !important;
 }
 """
@@ -647,7 +696,7 @@ html, body, .gradio-container, .contain, .app, #root {
 def create_gradio_interface():
     with gr.Blocks(
         title="暖心驿站 - AI心理健康助手",
-        theme=gr.themes.Soft(),
+        theme=gr.themes.Base(),
         css=AUTH_CSS,
         head="""
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -655,13 +704,11 @@ def create_gradio_interface():
         <script>
         (function() {
             var saved = localStorage.getItem('rs-theme') || 'light';
-            document.documentElement.setAttribute('data-theme', saved);
+            if (saved === 'dark') document.documentElement.classList.add('dark');
             document.documentElement.style.visibility = 'visible';
             window.__toggleTheme = function() {
-                var cur = document.documentElement.getAttribute('data-theme');
-                var next = cur === 'dark' ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-theme', next);
-                localStorage.setItem('rs-theme', next);
+                var isDark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem('rs-theme', isDark ? 'dark' : 'light');
             };
         })();
         </script>
