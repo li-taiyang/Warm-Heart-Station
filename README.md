@@ -1,21 +1,20 @@
-﻿# 暖心驿站 
+# 暖心驿站 (Warm Heart Station)
 
-心灵伴侣-您的AI心理健康助手，这是一个基于Gradio和Camel-AI框架构建的心理健康智能体系统，主要面向大学生群体，提供心理咨询和支持服务。系统的核心是基于Camel-AI的多智能体对话框架，通过角色扮演实现专业的心理咨询功能。
+AI 心理健康助手，基于 Gradio 和 Camel-AI 多智能体框架构建的心理咨询系统，面向大学生群体，提供心理健康支持和情绪管理服务。
 
 ![项目需求](./resources/project-requirements.png)
 
-**功能列表：**
-1. 用户管理：用户登录、用户注册、用户信息管理
-2. 对话管理：对话生成、对话历史记录、对话内容存储
-3. 情绪系统：情绪识别分析、情绪记录管理、情绪趋势统计
-4. 评估系统：SAS量表评估、评估结果管理、评估历史统计
-5. 训练系统：放松训练内容管理、训练类型选择、训练记录管理
-6. 统计分析：情绪分布统计、评估结果统计、对话活跃度分析
-7. 日记系统：情绪日记记录、日记历史管理、日记内容统计
+## 功能列表
 
-## 魔搭演示环境地址
+1. **用户管理**：用户登录、注册、个人信息管理、管理员面板
+2. **AI 对话**：基于 Camel-AI RolePlaying 的多智能体心理咨询对话
+3. **情绪系统**：情绪识别分析、情绪记录管理、情绪趋势可视化
+4. **心理评估**：SAS 焦虑自评量表、评估结果管理
+5. **放松训练**：呼吸放松、渐进性肌肉放松、正念冥想指导
+6. **情绪日记**：情绪日记记录、日记历史管理
+7. **统计分析**：情绪分布统计、评估结果统计、使用数据分析
 
-https://modelscope.cn/studios/Datawhale/nuan-xin-yi-zhan/summary
+## 界面预览
 
 ![登录注册](./resources/login-register.png)
 
@@ -23,80 +22,74 @@ https://modelscope.cn/studios/Datawhale/nuan-xin-yi-zhan/summary
 
 ## 环境安装
 
-1. 基础环境：Python3.10+
+1. 基础环境：Python 3.10+
 
-2. 安装UV
+2. 安装 UV
 ```shell
 pip install uv
-set UV_INDEX=https://mirrors.aliyun.com/pypi/simple
 ```
 
-3. 安装Python依赖包
+3. 安装 Python 依赖
 ```shell
 uv sync --python 3.10 --all-extras
 ```
 
-4. 切换到本地环境(.venv)
+4. 激活虚拟环境
 ```shell
-cd .venv/Scripts
-activate
+# Windows
+.venv\Scripts\activate
+
+# Linux / macOS
+source .venv/bin/activate
 ```
 
-## 启动项目
-1. 在conf路径中，配置系统文件`service_conf.yaml`
+## 配置
+
+在 `conf/service_conf.yaml` 中配置 LLM 和管理员信息：
 
 ```yaml
 llm:
-  model_type: 'Qwen/Qwen2.5-7B-Instruct'
-  model_url: 'https://api.siliconflow.cn/v1/'
-  api_key: 'your-api-key'
+  model_type: 'deepseek-v4-pro'
+  model_url: 'https://api.deepseek.com'
+  api_key: ''  # 通过 LLM_API_KEY 环境变量设置
+
+admin:
+  username: 'admin'
+  password: ''  # 通过 ADMIN_PASSWORD 环境变量设置
+  name_nick: '系统管理员'
 ```
 
-2. 启动项目
+在项目根目录创建 `.env` 文件：
+
+```env
+LLM_API_KEY=your-api-key
+ADMIN_PASSWORD=your-admin-password
+```
+
+## 启动项目
 
 ```shell
 python app.py
 ```
 
-3. 访问项目：
+访问地址：http://127.0.0.1:7860
 
-用户界面访问地址：http://127.0.0.1:7860
-
-## 项目部署
-
-1. 依赖文件生成（新添加依赖包需要重新生成）
-
-由于魔搭创空间只能支持requirements.txt的pip依赖文件，需要用uv生成项目依赖文件。
-```shell
-uv pip compile pyproject.toml --all-extras -o requirements.txt
-```
-
-**注：需要注释掉`pywin32==311`这一行。**'
-
-2. 基于魔搭创空间部署：
-
-将项目上传到魔搭创空间的Git代码仓库中，然后在`设置`里点击上线发布即可。
-
-3. Docker环境部署
+## Docker 部署
 
 ```shell
-docker build -t nuan-xin-yi-zhan:v1.0 .
-docker run -p 7860:7860 --name nuan-xin-yi-zhan nuan-xin-yi-zhan:v1.0
+docker build -t warm-heart-station:v1.0 .
+docker run -p 7860:7860 --name warm-heart-station warm-heart-station:v1.0
 ```
+
+## 技术栈
+
+- **前端**：Gradio 5.x
+- **AI 框架**：Camel-AI 0.2.x (RolePlaying 多智能体)
+- **LLM**：DeepSeek API (兼容 OpenAI 接口)
+- **数据库**：SQLite + Peewee ORM
+- **可视化**：Matplotlib
+- **语言**：Python 3.10+
 
 ## 致谢
 
-**核心贡献者**
-- [胡锐锋-项目负责人](https://github.com/Relph1119) （Datawhale成员-系统架构设计师）
-- [陈思州-项目负责人](https://github.com/jjyaoao) （Datawhale成员）
-
-**其他**
-1. 特别感谢 [@Sm1les](https://github.com/Sm1les)、[@LSGOMYP](https://github.com/LSGOMYP) 对本项目的帮助与支持；
-
-## 关注我们
-
-<div align=center>
-<p>扫描下方二维码关注公众号：Datawhale</p>
-<img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width = "180" height = "180">
-</div>
-
+本项目基于 [Datawhale 暖心驿站](https://github.com/Relph1119/nuan-xin-yi-zhan) 项目二次开发，感谢原作者的贡献。
