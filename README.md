@@ -1,4 +1,4 @@
-﻿# 心灵疗愈之旅 
+﻿# 暖心驿站 
 
 心灵伴侣-您的AI心理健康助手，这是一个基于Gradio和Camel-AI框架构建的心理健康智能体系统，主要面向大学生群体，提供心理咨询和支持服务。系统的核心是基于Camel-AI的多智能体对话框架，通过角色扮演实现专业的心理咨询功能。
 
@@ -15,7 +15,7 @@
 
 ## 魔搭演示环境地址
 
-https://modelscope.cn/studios/Datawhale/xin-ling-liao-yu-zhi-lv/summary
+https://modelscope.cn/studios/Datawhale/nuan-xin-yi-zhan/summary
 
 ![登录注册](./resources/login-register.png)
 
@@ -80,8 +80,8 @@ uv pip compile pyproject.toml --all-extras -o requirements.txt
 3. Docker环境部署
 
 ```shell
-docker build -t xin-ling-liao-yu-zhi-lv:v1.0 .
-docker run -p 7860:7860 --name xin-ling-liao-yu-zhi-lv xin-ling-liao-yu-zhi-lv:v1.0
+docker build -t nuan-xin-yi-zhan:v1.0 .
+docker run -p 7860:7860 --name nuan-xin-yi-zhan nuan-xin-yi-zhan:v1.0
 ```
 
 ## 致谢
@@ -99,3 +99,4 @@ docker run -p 7860:7860 --name xin-ling-liao-yu-zhi-lv xin-ling-liao-yu-zhi-lv:v
 <p>扫描下方二维码关注公众号：Datawhale</p>
 <img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width = "180" height = "180">
 </div>
+

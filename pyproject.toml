@@ -1,7 +1,7 @@
 [project]
-name = "xin-ling-liao-yu-zhi-lv"
+name = "nuan-xin-yi-zhan"
 version = "0.1.0"
-description = "心灵疗愈之旅-您的AI心理健康助手"
+description = "暖心驿站-您的AI心理健康助手"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

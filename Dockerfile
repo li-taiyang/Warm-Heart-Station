@@ -2,7 +2,7 @@
 FROM python:3.10-slim AS base
 SHELL ["/bin/bash", "-c"]
 
-WORKDIR /xin-ling-liao-yu-zhi-lv
+WORKDIR /nuan-xin-yi-zhan
 
 ARG NEED_MIRROR=1
 
@@ -21,7 +21,7 @@ ENV PATH=/root/.local/bin:$PATH
 # builder stage
 FROM base AS builder
 
-WORKDIR /xin-ling-liao-yu-zhi-lv
+WORKDIR /nuan-xin-yi-zhan
 
 COPY pyproject.toml uv.lock ./
 
@@ -33,15 +33,15 @@ RUN --mount=type=cache,id=ragflow_uv,target=/root/.cache/uv,sharing=locked \
 # production stage
 FROM base AS production
 
-WORKDIR /xin-ling-liao-yu-zhi-lv
+WORKDIR /nuan-xin-yi-zhan
 
 RUN groupadd -r appuser && useradd -r -g appuser appuser
 
-ENV VIRTUAL_ENV=/xin-ling-liao-yu-zhi-lv/.venv
+ENV VIRTUAL_ENV=/nuan-xin-yi-zhan/.venv
 COPY --from=builder ${VIRTUAL_ENV} ${VIRTUAL_ENV}
 ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
 
-ENV PYTHONPATH=/xin-ling-liao-yu-zhi-lv/
+ENV PYTHONPATH=/nuan-xin-yi-zhan/
 
 COPY api api
 COPY conf conf
