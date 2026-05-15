@@ -5,6 +5,7 @@ description = "心灵伴侣-您的AI心理健康助手"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+    "bcrypt>=4.2.0",
     "camel-ai[al1]==0.2.72",
     "cryptography>=45.0.5",
     "gradio>=5.38.0",

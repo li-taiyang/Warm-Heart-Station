@@ -7,8 +7,9 @@
 @project: resonant-soul
 @desc: 用户服务
 """
-import hashlib
 from datetime import datetime
+
+import bcrypt
 
 from api.db.db_models import User
 
@@ -23,12 +24,10 @@ class UserService:
 
     @staticmethod
     def verify_password(user, password):
-        password_hash = hashlib.sha256(password.encode()).hexdigest()
-        return user.password == password_hash
+        return bcrypt.checkpw(password.encode(), user.password.encode())
 
     @staticmethod
     def check_user_status(user):
-        """检查用户状态"""
         message = "正常"
         status_ok = True
         if not user.status:
@@ -41,11 +40,9 @@ class UserService:
         if UserService.get_by_username(username):
             return None
 
-        # 密码哈希处理
-        password_hash = hashlib.sha256(password.encode()).hexdigest()
+        password_hash = bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
         current_time = datetime.now()
 
-        # 保存用户数据
         user = User.create(
             username=username,
             password=password_hash,
@@ -69,7 +66,6 @@ class UserService:
     def update_status(user_id, status):
         try:
             user = User.get_by_id(user_id)
-            # 防止禁用管理员账号
             if user.is_admin and not status:
                 return False
             user.status = status
@@ -83,7 +79,6 @@ class UserService:
     def delete_user(user_id):
         try:
             user = User.get_by_id(user_id)
-            # 防止删除管理员账号
             if user.is_admin:
                 return False
             user.delete_instance()
@@ -94,7 +89,7 @@ class UserService:
     @classmethod
     def update_password(cls, user_id, new_password):
         user = User.get_by_id(user_id)
-        password_hash = hashlib.sha256(new_password.encode()).hexdigest()
+        password_hash = bcrypt.hashpw(new_password.encode(), bcrypt.gensalt()).decode()
         user.password = password_hash
         user.updated_at = datetime.now()
         user.save()

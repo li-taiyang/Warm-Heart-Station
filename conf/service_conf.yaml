@@ -1,8 +1,8 @@
 llm:
   model_type: 'Qwen/Qwen2.5-7B-Instruct'
   model_url: 'https://api-inference.modelscope.cn/v1/'
-  api_key: 'aREmUIfbc5KtaCOI8RMkizn0s6XKXD4w9reTYGWetFsvUyg2I013lKXO0PsLCDoArSxlCM99VEU9zd1mpHLVFg=='
+  api_key: ''  # set via LLM_API_KEY env var instead
 admin:
   username: 'admin'
-  password: 'admin@123'
+  password: ''  # set via ADMIN_PASSWORD env var instead
   name_nick: '系统管理员'

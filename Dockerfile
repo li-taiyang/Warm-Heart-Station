@@ -1,6 +1,5 @@
 # base stage
 FROM python:3.10-slim AS base
-USER root
 SHELL ["/bin/bash", "-c"]
 
 WORKDIR /resonant-soul
@@ -21,11 +20,9 @@ ENV PATH=/root/.local/bin:$PATH
 
 # builder stage
 FROM base AS builder
-USER root
 
 WORKDIR /resonant-soul
 
-# install dependencies from uv.lock file
 COPY pyproject.toml uv.lock ./
 
 RUN --mount=type=cache,id=ragflow_uv,target=/root/.cache/uv,sharing=locked \
@@ -35,11 +32,11 @@ RUN --mount=type=cache,id=ragflow_uv,target=/root/.cache/uv,sharing=locked \
 
 # production stage
 FROM base AS production
-USER root
 
 WORKDIR /resonant-soul
 
-# Copy Python environment and packages
+RUN groupadd -r appuser && useradd -r -g appuser appuser
+
 ENV VIRTUAL_ENV=/resonant-soul/.venv
 COPY --from=builder ${VIRTUAL_ENV} ${VIRTUAL_ENV}
 ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
@@ -53,5 +50,7 @@ COPY app.py ./
 
 COPY docker/entrypoint.sh ./
 RUN chmod +x ./entrypoint*.sh
+
+USER appuser
 
 ENTRYPOINT ["/bin/bash", "./entrypoint.sh"]

@@ -426,5 +426,6 @@ def create_gradio_interface():
     return _interface
 
 
-interface = create_gradio_interface()
-interface.launch()
+if __name__ == "__main__":
+    interface = create_gradio_interface()
+    interface.launch()

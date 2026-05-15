@@ -5,8 +5,9 @@
 @file: settings.py
 @time: 2025/7/21 14:58
 @project: resonant-soul
-@desc: 
+@desc:
 """
+import os
 
 from camel.models import ModelFactory
 from camel.types import ModelPlatformType
@@ -24,21 +25,25 @@ ADMIN_USER = None
 
 def init_settings():
     global EMOTION_RECORDS, databaseConn, CHAT_MDL, ADMIN_USER
-    # 存储情绪记录和日记
     databaseConn = DBManager()
 
-    # 加载环境变量
     load_dotenv(dotenv_path='.env')
 
     LLM = get_base_config("llm")
-    api_key = LLM['api_key']
-    api_key = decrypt_api_key(api_key, generate_key())
+    api_key = os.getenv('LLM_API_KEY') or LLM.get('api_key', '')
+    if api_key:
+        api_key = decrypt_api_key(api_key, generate_key())
 
-    # 初始化模型
     CHAT_MDL = ModelFactory.create(
         model_platform=ModelPlatformType.OPENAI_COMPATIBLE_MODEL,
-        model_type=LLM['model_type'],
-        url=LLM['model_url'],
+        model_type=os.getenv('LLM_MODEL_TYPE') or LLM['model_type'],
+        url=os.getenv('LLM_MODEL_URL') or LLM['model_url'],
         api_key=api_key
     )
-    ADMIN_USER = get_base_config("admin")
+
+    admin_config = get_base_config("admin")
+    ADMIN_USER = {
+        'username': os.getenv('ADMIN_USERNAME') or admin_config['username'],
+        'password': os.getenv('ADMIN_PASSWORD') or admin_config['password'],
+        'name_nick': os.getenv('ADMIN_NICKNAME') or admin_config['name_nick'],
+    }
